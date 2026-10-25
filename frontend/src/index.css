@@ -1,0 +1,119 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Accent palettes (RGB channels). Switched by data-accent on <html>. */
+:root,
+[data-accent='violet'] {
+  --accent-300: 196 181 253;
+  --accent-400: 167 139 250;
+  --accent-500: 139 92 246;
+  --accent-600: 124 58 237;
+  --accent-700: 109 40 217;
+}
+
+[data-accent='blue'] {
+  --accent-300: 147 197 253;
+  --accent-400: 96 165 250;
+  --accent-500: 59 130 246;
+  --accent-600: 37 99 235;
+  --accent-700: 29 78 216;
+}
+
+[data-accent='emerald'] {
+  --accent-300: 110 231 183;
+  --accent-400: 52 211 153;
+  --accent-500: 16 185 129;
+  --accent-600: 5 150 105;
+  --accent-700: 4 120 87;
+}
+
+[data-accent='orange'] {
+  --accent-300: 253 186 116;
+  --accent-400: 251 146 60;
+  --accent-500: 249 115 22;
+  --accent-600: 234 88 12;
+  --accent-700: 194 65 12;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    @apply bg-navy-950 text-slate-200 antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-navy-950 font-sans text-slate-200;
+  }
+
+  ::selection {
+    background: rgb(var(--accent-500) / 0.35);
+    color: #ffffff;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #223050 transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #223050;
+    border-radius: 9999px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--accent-400));
+    outline-offset: 2px;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border border-line bg-navy-800/80 shadow-card;
+  }
+
+  .card-hover {
+    @apply transition duration-200 hover:border-accent-500/40 hover:bg-navy-700/60;
+  }
+
+  .input-base {
+    @apply w-full rounded-xl border border-line bg-navy-900 px-3.5 py-2.5 text-sm text-white transition placeholder:text-slate-500 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/30 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .input-error {
+    @apply border-red-500/60 focus:border-red-500 focus:ring-red-500/30;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent-300 to-accent-500 bg-clip-text text-transparent;
+  }
+
+  .skeleton {
+    @apply animate-pulse rounded-lg bg-navy-700/70;
+  }
+
+  /* Soft purple glow behind the whole app (deep navy + violet accents). */
+  .bg-app-glow {
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(var(--accent-500) / 0.13), transparent 60%),
+      radial-gradient(45rem 28rem at -10% 5%, rgb(var(--accent-600) / 0.09), transparent 60%);
+    background-repeat: no-repeat;
+  }
+}

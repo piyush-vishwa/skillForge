@@ -22,12 +22,12 @@ export const setAuthFailureHandler = (handler) => {
 const api = axios.create({
   baseURL,
   withCredentials: true, // sends the refresh cookie
-  timeout: 20000,
+  timeout: 120000,
   headers: { 'Content-Type': 'application/json' },
 });
 
 // Plain instance without interceptors, used only for the refresh call.
-const bare = axios.create({ baseURL, withCredentials: true, timeout: 20000 });
+const bare = axios.create({ baseURL, withCredentials: true, timeout: 120000 });
 
 // All simultaneous 401s share ONE refresh request. The backend rotates refresh
 // tokens (each works once), so two parallel refreshes would invalidate each other.
